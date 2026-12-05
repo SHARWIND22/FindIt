@@ -1,76 +1,85 @@
 # 🔍 FindIt – AI-Powered Campus Lost & Found
 
-FindIt is a smart campus Lost and Found management system developed for **Mangalore Institute of Technology & Engineering (MITE)**. It helps students report lost belongings, discover found items, search campus reports, and request the return of their belongings through an organized digital platform.
+FindIt is a smart campus Lost and Found management system developed for **Mangalore Institute of Technology & Engineering (MITE)**.
 
-FindIt uses text-based AI matching to compare lost and found reports and identify possible matches. It also provides a claim-request workflow for ownership verification and a built-in campus guide that helps students understand how to use the platform.
+It helps students report lost belongings, discover found items, search campus reports, and request the return of their belongings through an organized digital platform.
+
+FindIt uses text-based AI matching to compare lost and found reports and identify possible matches. It also provides a claim-request workflow for ownership verification and a built-in campus guide to help students use the platform.
 
 ---
 
 ## 🚀 Features
 
 ### 1. Lost & Found Reporting
-- **Report Lost Items:** Students can submit details of belongings they have lost.
-- **Report Found Items:** Students can report items they have discovered on campus.
-- **Student Details:** Reports can include student name, USN, branch, year, and contact information.
-- **Item Details:** Add item name, category, description, location, date, and an image.
-- **Image Uploads:** Attach an image to help other students recognize an item.
+
+- Report lost and found items.
+- Submit student details such as name, USN, branch, year, and contact information.
+- Add item name, category, description, location, and date.
+- Upload images to help identify belongings.
 
 ### 2. AI-Based Item Matching
+
 - Automatically compares new lost and found reports.
 - Uses TF-IDF text feature extraction and cosine similarity.
-- Considers item description, item name, location, and category.
-- Calculates a similarity score to show how closely two reports match.
-- Displays potential matches on the AI Matches page.
+- Considers item descriptions, names, locations, and categories.
+- Calculates similarity scores to identify potential matches.
+- Displays possible matches on the AI Matches page.
 
 ### 3. Smart Search and Filters
+
 - Search reports by item name, description, location, or USN.
 - Filter reports by Lost or Found status.
 - Filter reports by item category.
-- View recently reported items from the dashboard.
+- View recently reported items.
 
 ### 4. Item Details
-- Open a report to view its complete information.
-- Review the item description, category, location, date, and available image.
-- Access the claim-request process for an item.
+
+- View complete item information.
+- Review descriptions, categories, locations, dates, and images.
+- Access the claim-request process.
 
 ### 5. Claim Request and Ownership Verification
-- Students can submit a claim request for an item they believe belongs to them.
-- Claim requests collect student details and contact information.
-- Students can provide ownership proof and an explanation to support their request.
-- Administrators can review submitted claims.
-- Administrators can approve or reject claim requests and provide an admin note.
-- Approval of a claim request is part of the verification process; the physical handover of an item should be confirmed separately by the administrator.
+
+- Submit claim requests for items.
+- Provide student details and contact information.
+- Submit ownership proof and an explanation.
+- Allow administrators to review claims.
+- Approve or reject claims with administrative notes.
 
 ### 6. Admin Login and Claim Management
-- Protected admin login for claim management.
+
+- Protected administrator login.
 - View submitted claim requests.
 - Review claimant details and ownership proof.
 - Approve or reject claims.
-- Add an administrative note during review.
+- Add administrative notes during review.
 
 ### 7. Campus Location Selection
-- Interactive campus map using Leaflet and OpenStreetMap.
-- Students can select a campus location while submitting a report.
-- Includes campus locations such as Main Block, PG Block, hostels, gyms, Food Court, Supermarket, Ground, and Basketball Court.
-- The selected location is saved with the report to help identify where an item was lost or found.
 
-> **Map note:** Map markers are approximate campus positions and should be verified against the actual campus layout before being used for precise navigation.
+- Interactive campus map using Leaflet and OpenStreetMap.
+- Select locations while submitting reports.
+- Includes Main Block, PG Block, hostels, gyms, Food Court, Supermarket, Ground, and Basketball Court.
+
+> Map markers represent approximate campus positions and should be verified against the actual campus layout.
 
 ### 8. FindIt Guide – Smart Campus Recovery Assistant
-- Built-in chatbot available from the dashboard.
-- Guides students on reporting lost items and reporting found items.
-- Explains how to search reports and view AI matches.
-- Explains the claim-request and ownership-verification process.
-- Uses predefined, rule-based responses and works without an external AI API key.
 
-> **Assistant note:** FindIt Guide is a rule-based help assistant. It is not a live generative AI chatbot.
+- Built-in chatbot available from the dashboard.
+- Guides students through lost and found reporting.
+- Explains searching and AI matching.
+- Provides information about claim requests and ownership verification.
+- Uses predefined rule-based responses without requiring an external AI API key.
+
+> FindIt Guide is a rule-based assistant, not a generative AI chatbot.
 
 ### 9. Dashboard and Visual Experience
-- Dashboard showing lost, found, and successfully returned item counts.
+
+- Displays lost, found, and successfully returned item counts.
 - Recently reported item cards.
 - Animated background and visual effects.
-- Responsive layout for different screen sizes.
-- Recovery-rate donut graphic currently uses illustrative demo figures and is not a live database statistic.
+- Responsive interface for different screen sizes.
+
+> The recovery-rate donut graphic uses illustrative demo figures rather than live database statistics.
 
 ---
 
@@ -78,13 +87,15 @@ FindIt uses text-based AI matching to compare lost and found reports and identif
 
 FindIt uses a text-based matching engine to identify possible connections between lost and found reports.
 
+### Matching Process
+
 1. A student submits a lost or found item report.
 2. The system retrieves existing reports of the opposite type.
 3. TF-IDF converts item descriptions into numerical text features.
 4. Cosine similarity compares the text descriptions.
 5. Additional comparisons evaluate item names, locations, and categories.
 6. A weighted similarity score is calculated.
-7. Potential matches that meet the matching threshold are stored and displayed on the AI Matches page.
+7. Potential matches meeting the matching threshold are stored and displayed on the AI Matches page.
 
 ### Matching Weights
 
@@ -95,7 +106,7 @@ FindIt uses a text-based matching engine to identify possible connections betwee
 | Location Similarity | 20% |
 | Category Match | 10% |
 
-The similarity score is an indication of how closely two reports match. It does not independently prove ownership.
+**Note:** Similarity scores indicate potential matches and do not independently prove ownership.
 
 ---
 
@@ -104,15 +115,15 @@ The similarity score is an indication of how closely two reports match. It does 
 | Technology | Purpose |
 |---|---|
 | Python | Backend programming |
-| Flask | Web framework and application routes |
+| Flask | Web framework |
 | SQLite | Database storage |
 | Scikit-learn | Text processing and similarity calculations |
 | TF-IDF | Text feature extraction |
-| Cosine Similarity | Comparing report descriptions |
+| Cosine Similarity | Comparing item descriptions |
 | HTML | Frontend structure |
-| CSS | Styling, responsive layout, and animations |
+| CSS | Styling and animations |
 | JavaScript | Interactive features and FindIt Guide |
-| Pillow | Image processing support |
+| Pillow | Image processing |
 | Leaflet | Interactive campus map |
 | OpenStreetMap | Map tile data |
 
@@ -127,92 +138,103 @@ FindIt/
 ├── database.py
 ├── matching.py
 ├── requirements.txt
+├── README.md
+├── .gitignore
 │
 ├── database/
-│   └── lostfound.db
+│   └── (database files generated by the application)
 │
 ├── uploads/
 │   └── (uploaded item images)
 │
-├── templates/
-│   ├── index.html
-│   ├── report.html
-│   ├── matches.html
-│   ├── item_details.html
-│   ├── claim_request.html
-│   ├── admin_login.html
-│   └── admin_claims.html
+├── static/
+│   └── images/
+│       ├── campus.png
+│       └── mite-logo.png
 │
-└── static/
-    ├── css/
-    ├── js/
-    └── images/
-        ├── mite-logo.png
-        └── campus.png
+└── templates/
+    ├── admin_claims.html
+    ├── admin_login.html
+    ├── claim_request.html
+    ├── index.html
+    ├── item_details.html
+    ├── matches.html
+    └── report.html
 ```
 
-The database and upload folders may be created or populated when the application is initialized and used.
+**Note:** Virtual environments, Python cache files, local databases, and uploaded files are excluded from GitHub using `.gitignore`.
 
 ---
 
 ## ⚙️ Installation and Setup
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone git@github.com:SHARWIND22/FindIt.git
+```
+
+Navigate to the project directory:
+
+```bash
 cd FindIt
 ```
 
-Replace `YOUR_REPOSITORY_URL` with the URL of your Git repository.
-
-### 2. Create a virtual environment
+### 2. Create a Virtual Environment
 
 ```bash
-python -m venv finditenv
+python -m venv venv
 ```
 
-### 3. Activate the environment
+### 3. Activate the Virtual Environment
 
 **Windows PowerShell:**
 
 ```powershell
-.\finditenv\Scripts\Activate.ps1
+.\venv\Scripts\Activate.ps1
 ```
 
 **Windows Command Prompt:**
 
 ```cmd
-finditenv\Scripts\activate
+venv\Scripts\activate
 ```
 
-### 4. Install dependencies
+### 4. Upgrade pip
 
 ```bash
-pip install -r requirements.txt
+python -m pip install --upgrade pip
 ```
 
-### 5. Configure the admin login
+### 5. Install Dependencies
 
-Set environment variables before starting the application.
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 6. Configure Admin Credentials
+
+Set the required environment variables before starting the application.
 
 **Windows PowerShell:**
 
 ```powershell
-$env:FLASK_SECRET_KEY = "replace-with-a-long-random-secret"
+$env:FLASK_SECRET_KEY = "your-secret-key"
 $env:ADMIN_USERNAME = "admin"
-$env:ADMIN_PASSWORD = "replace-with-a-strong-password"
+$env:ADMIN_PASSWORD = "your-strong-password"
 ```
 
-Use your own strong secret key and admin password. Do not publish real credentials in the repository.
+Use your own secure credentials. Never publish actual passwords or secret keys on GitHub.
 
-### 6. Run the application
+### 7. Run the Application
 
 ```bash
 python app.py
 ```
 
-### 7. Open FindIt in your browser
+### 8. Open FindIt
+
+Visit the following address in your browser:
 
 ```text
 http://127.0.0.1:5000
@@ -222,27 +244,36 @@ http://127.0.0.1:5000
 
 ## 🔐 Admin Access
 
-The administrator can sign in using the credentials configured through environment variables.
+The administrator can log in using the credentials configured through environment variables.
 
-Admin access is used to review claim requests and manage the claim-verification process. Keep the admin password and Flask secret key private.
+Admin access is used to:
+
+- Review submitted claim requests.
+- Verify ownership information.
+- Approve or reject claims.
+- Add administrative notes.
+
+Keep administrator credentials and the Flask secret key private.
 
 ---
 
 ## 🎯 Project Objective
 
-The objective of FindIt is to simplify the campus Lost and Found process through an intelligent digital platform. By combining structured item reports, AI-based text matching, campus location selection, and claim verification, FindIt aims to reduce the time and effort required to identify and recover missing belongings.
+The objective of FindIt is to simplify the campus Lost and Found process through an intelligent digital platform.
+
+By combining structured item reports, AI-based text matching, campus location selection, and claim verification, FindIt aims to reduce the time and effort required to identify and recover missing belongings.
 
 ---
 
 ## 🧪 Current Scope and Limitations
 
 - AI matching is based on report text and does not currently perform image-based recognition.
-- Similarity scores indicate possible matches and should not be treated as proof of ownership.
+- Similarity scores indicate possible matches and are not proof of ownership.
 - Claim requests require administrator review.
-- A claim approval does not itself confirm that the item has been physically handed over.
-- FindIt Guide provides predefined rule-based assistance rather than unrestricted generative AI responses.
-- Campus map markers are approximate and should be checked against the real campus layout.
-- The recovery donut graphic on the dashboard is illustrative demo data, not a live recovery-rate calculation.
+- Claim approval does not automatically confirm physical item handover.
+- FindIt Guide uses predefined rule-based responses.
+- Campus map markers are approximate.
+- The dashboard recovery-rate graphic uses illustrative demo data.
 
 ---
 
@@ -251,16 +282,26 @@ The objective of FindIt is to simplify the campus Lost and Found process through
 - Image-based item recognition.
 - Student authentication.
 - More advanced AI-based matching.
-- Improved campus map accuracy and location selection.
-- Enhanced reporting and analytics for administrators.
+- Improved campus map accuracy.
+- Enhanced administrator analytics.
+- Improved notification system for potential matches and claim updates.
 
 ---
 
 ## 👨‍💻 Developed During
 
-**AI VibeX 1.0 – Hackathon**  
+**AI VibeX 1.0 – Hackathon**
+
 **Mangalore Institute of Technology & Engineering (MITE)**  
-Moodbidri, Karnataka, India
+Moodbidri, Karnataka, India.
+
+---
+
+## 👥 Team Members
+
+- **Sharwin Dsilva**
+- **Prathik Rodrigues**
+- **Sannidhi Shetty**
 
 ---
 
